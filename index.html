@@ -61,10 +61,10 @@ var page="home", subject="Java DSA", quizSubject="Java DSA", quizTopic="", pract
 var SUPABASE_URL="https://npkmmswevtztezuwqval.supabase.co";
 var SUPABASE_PUBLISHABLE_KEY="sb_publishable__WBxrziif-d4jwTGAXVsaA_wRswF9QN";
 var supabaseClient=window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
-var chatSession=null,chatMessages=[],chatLoaded=false,chatChannel=null,chatOtpSent=false,chatStatus="";
+var chatSession=null,chatMessages=[],chatLoaded=false,chatChannel=null,chatOtpSent=false,chatStatus="",chatEmailValue="",chatDisplayNameValue="",chatOtpValue="";
 function chatPage(){
  if(!supabaseClient)return '<section class="panel"><h2>Group chat unavailable</h2><p class="muted">The chat service could not load. Refresh the page and try again.</p></section>';
- if(!chatSession)return '<section class="panel chat-login"><div class="eyebrow">SUTRAOS COMMUNITY</div><h2>Join the study group 💬</h2><p class="muted">Sign in with your email to read and send messages and share images with the group.</p><label class="muted">Your display name</label><input class="field" id="chatDisplayName" maxlength="40" placeholder="e.g. Alex" autocomplete="nickname"><label class="muted">Gmail or email address</label><input class="field" id="chatEmail" type="email" placeholder="you@gmail.com" autocomplete="email">'+(chatOtpSent?'<label class="muted">6-digit email code</label><input class="field" id="chatOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the code from your email"><button class="btn primary" id="chatVerifyOtp">Verify and join</button>':'<button class="btn primary" id="chatSendOtp">Send sign-in code</button>')+'<p class="chat-status" id="chatStatus">'+safe(chatStatus)+'</p><p class="muted" style="font-size:12px">Only signed-in users can access this shared room. Use an email address you control.</p></section>';
+ if(!chatSession)return '<section class="panel chat-login"><div class="eyebrow">SUTRAOS COMMUNITY</div><h2>Join the study group 💬</h2><p class="muted">Sign in with your email to read and send messages and share images with the group.</p><label class="muted">Your display name</label><input class="field" id="chatDisplayName" maxlength="40" placeholder="e.g. Alex" autocomplete="nickname" value="'+safe(chatDisplayNameValue)+'"><label class="muted">Gmail or email address</label><input class="field" id="chatEmail" type="email" placeholder="you@gmail.com" autocomplete="email" value="'+safe(chatEmailValue)+'">'+(chatOtpSent?'<label class="muted">6-digit email code</label><input class="field" id="chatOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the code from your email" value="'+safe(chatOtpValue)+'"><button class="btn primary" id="chatVerifyOtp">Verify and join</button>':'<button class="btn primary" id="chatSendOtp">Send sign-in code</button>')+'<p class="chat-status" id="chatStatus">'+safe(chatStatus)+'</p><p class="muted" style="font-size:12px">Only signed-in users can access this shared room. Use an email address you control.</p></section>';
  if(!chatLoaded)loadChatMessages();
  return '<section class="panel chat-shell"><div class="chat-head"><div><div class="eyebrow">SUTRAOS COMMUNITY</div><h2>Group chat</h2><div class="muted" style="font-size:12px">Signed in as '+safe(chatSession.user.email||"student")+'</div></div><button class="btn" id="chatSignOut">Sign out</button></div><div class="chat-list" id="chatList"><p class="muted">Loading messages…</p></div><div class="chat-status" id="chatStatus">'+safe(chatStatus)+'</div><div><textarea class="field" id="chatMessage" maxlength="2000" placeholder="Write a message to the group…"></textarea><div class="chat-compose"><label class="chat-file">📷 Add image (JPG, PNG, WEBP or GIF, max 5 MB)<input class="field" id="chatImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="margin-top:6px"></label><button class="btn primary" id="chatSend" style="align-self:end">Send message</button></div></div></section>';
 }
@@ -74,8 +74,9 @@ async function ensureChatProfile(user){
  if(error)console.error("Profile setup:",error.message);
 }
 async function sendChatOtp(){
- var email=(document.getElementById("chatEmail")||{}).value||"";
- var display=(document.getElementById("chatDisplayName")||{}).value.trim();
+ var email=(document.getElementById("chatEmail")||{}).value||chatEmailValue;
+ var display=((document.getElementById("chatDisplayName")||{}).value||chatDisplayNameValue).trim();
+ chatEmailValue=email.trim();chatDisplayNameValue=display;
  if(!email.trim()){chatStatus="Enter your email address.";render();return;}
  if(!display){chatStatus="Enter a display name.";render();return;}
  chatStatus="Sending sign-in code…";
@@ -84,18 +85,20 @@ async function sendChatOtp(){
  chatOtpSent=!error;render();
 }
 async function verifyChatOtp(){
- var email=(document.getElementById("chatEmail")||{}).value||"";
- var token=(document.getElementById("chatOtp")||{}).value.trim();
+ var email=(document.getElementById("chatEmail")||{}).value||chatEmailValue;
+ var token=((document.getElementById("chatOtp")||{}).value||chatOtpValue).trim();
+ chatEmailValue=email.trim();chatOtpValue=token;
  if(!email.trim()||!token){chatStatus="Enter the email and the 6-digit code.";render();return;}
  var {data,error}=await supabaseClient.auth.verifyOtp({email:email.trim(),token:token,type:"email"});
  if(error){chatStatus=error.message;render();return;}
- chatSession=data.session;chatOtpSent=false;chatStatus="Welcome to the group!";
+ chatSession=data.session;chatOtpSent=false;chatOtpValue="";chatStatus="Welcome to the group!";
  if(chatSession)await ensureChatProfile(chatSession.user);
  chatLoaded=false;render();
 }
 async function loadChatMessages(){
  if(!supabaseClient||!chatSession||page!=="chat")return;
  chatLoaded=true;
+ if(!chatChannel){chatChannel=supabaseClient.channel("sutraos-group-chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages"},function(){loadChatMessages();}).subscribe();}
  var {data,error}=await supabaseClient.from("chat_messages").select("id,user_id,body,image_path,created_at").order("created_at",{ascending:true}).limit(100);
  if(error){chatStatus="Could not load messages: "+error.message;var st=document.getElementById("chatStatus");if(st)st.textContent=chatStatus;return;}
  var rows=data||[],ids=[...new Set(rows.map(function(m){return m.user_id;}))],names={};
@@ -131,7 +134,7 @@ async function sendChatMessage(){
  if(input)input.value="";if(fileInput)fileInput.value="";chatStatus="";await loadChatMessages();
 }
 async function signOutChat(){
- await supabaseClient.auth.signOut();chatSession=null;chatLoaded=false;chatMessages=[];chatStatus="You have signed out.";if(chatChannel){supabaseClient.removeChannel(chatChannel);chatChannel=null;}render();
+ await supabaseClient.auth.signOut();chatSession=null;chatLoaded=false;chatMessages=[];chatEmailValue="";chatDisplayNameValue="";chatOtpValue="";chatStatus="You have signed out.";if(chatChannel){supabaseClient.removeChannel(chatChannel);chatChannel=null;}render();
 }
 if(supabaseClient){
  supabaseClient.auth.getSession().then(async function(r){chatSession=r.data.session;if(chatSession)await ensureChatProfile(chatSession.user);if(page==="chat")render();});
