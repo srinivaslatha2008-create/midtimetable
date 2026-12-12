@@ -1,26 +1,19 @@
-# StudyOS — Mid-Exam Command Center
+# SutraOS
 
-Responsive, offline-first study planner for Maths, IoT, Java DSA and Full Stack (CO1–CO3).
-
-## Run locally
-Run `python -m http.server 8000` in this folder and open http://localhost:8000.
-
-## Deploy
-Import this repository into Vercel. Framework preset: **Other**. Build command: leave blank. Output directory: `.`.
-
-## Install
-After HTTPS deployment, use Chrome/Edge menu → Install app (Windows) or Chrome → Add to Home screen (Android).
+SutraOS is a lightweight, responsive study command center for CO1–CO3 preparation.
 
 ## Features
-- CO1–CO3 topic checklist and progress dashboard
-- Custom study tasks and study schedule
-- Beginner Java DSA explanations, examples and dry-run steps
-- Formula/quick-recall cards and focus timer
-- Notes plus JSON import/export
-- PWA manifest and offline service worker
+- Four subject syllabus checklists: Mathematics, IoT, Java DSA, and Full Stack.
+- Live progress graph that updates when topics are checked.
+- Subject-wise multiple-choice quizzes with explanations and scoring.
+- Java DSA coding practice with hints, sample solutions, and complexity notes.
+- Daily timetable, task list, study notes, and JSON backup.
+- Progress saved locally in the browser using localStorage.
 
-## Storage note
-Progress is currently saved in browser local storage. It does not sync automatically across devices. Cloud sync requires authentication and a database integration.
+## Deploy
+This is a standalone static website. In Vercel select **Other** as the framework preset, leave the build command empty, and set the output directory to `.`.
 
-## Syllabus note
-Maths topics are the course outline used for this version; compare with the latest faculty handout before relying on the checklist as a definitive exam scope. The Java DSA Academy currently provides starter lessons for selected concepts, not every syllabus topic.
+## Notes
+- Syllabus coverage is limited to CO1–CO3 for the four subjects.
+- The Mathematics checklist follows the Mathematics for Computation CO1–CO3 study guide.
+- Local browser storage does not synchronize progress across devices. Download a JSON backup to keep a copy.
