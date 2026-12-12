@@ -2,11 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081321"><title>SutraOS — Study Command Center</title>
 <style>
 :root{--bg:#081321;--panel:#102033;--line:#294056;--text:#edf5ff;--muted:#9bb0c4;--cyan:#56dce8;--green:#8be0b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Segoe UI,Arial,sans-serif}.layout{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{padding:24px 16px;background:#091725;border-right:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column}.brand{font-size:20px;font-weight:800;letter-spacing:3px;margin:8px 10px 34px}.brand span{display:block;font-size:9px;color:var(--muted);font-weight:400;letter-spacing:2px}.nav{display:block;width:100%;text-align:left;border:0;background:none;color:var(--muted);padding:13px;border-radius:10px;margin:3px 0;cursor:pointer;font-weight:650}.nav.active,.nav:hover{background:#183047;color:white;box-shadow:inset 3px 0 var(--cyan)}.foot{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px}.main{padding:34px;max-width:1400px;width:100%;margin:auto}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px}.muted{color:var(--muted)}h1{font-size:36px;margin:5px 0 22px}h2{font-size:20px;margin:0 0 12px}.hero,.panel,.subject,.problem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.hero{background:linear-gradient(120deg,#15334a,#102033)}.stats,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:14px;border:1px solid var(--line);border-radius:12px;background:#0b1a29}.stat b{display:block;color:var(--cyan);font-size:26px}.bar{height:9px;background:#293e51;border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}.chartrow{display:grid;grid-template-columns:120px 1fr 40px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.btn,.tab{background:#1a3349;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 13px;cursor:pointer}.btn.primary{background:var(--cyan);color:#061421;font-weight:800}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tab.active{border-color:var(--cyan);color:var(--cyan)}.co{color:var(--cyan);font-size:12px;margin:18px 0 6px}.topic{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #23384b}.topic input{accent-color:var(--cyan);width:17px;height:17px}.topicrow{display:flex;align-items:center;gap:10px;border-bottom:1px solid #23384b}.topicrow .topic{flex:1;border:0}.topicquiz{white-space:nowrap;font-size:12px;padding:6px 9px}.topic.done span{text-decoration:line-through;color:#7891a7}.slot{display:flex;gap:18px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0c1b2a}.slot time{color:var(--cyan);min-width:110px;font-size:12px}.field{background:#091725;border:1px solid var(--line);border-radius:8px;padding:10px;color:white;width:100%}.question{padding:14px 0;border-bottom:1px solid var(--line)}.option{display:block;background:#0a1a29;padding:8px;border-radius:8px;margin:6px 0}.feedback{padding:9px;background:#18384a;border-radius:8px;margin-top:8px}.problem pre{white-space:pre-wrap;overflow:auto;background:#081321;padding:12px;border-radius:8px;color:#b9f1e7}textarea{min-height:180px}.hidden{display:none}
+.chat-shell{display:grid;grid-template-columns:1fr;gap:12px}.chat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.chat-list{height:min(58vh,560px);min-height:280px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#091725;border:1px solid var(--line);border-radius:12px}.chat-message{max-width:min(82%,620px);align-self:flex-start;background:#183047;border:1px solid #29465d;border-radius:13px;padding:10px 12px;overflow-wrap:anywhere}.chat-message.mine{align-self:flex-end;background:#123b45;border-color:#27606a}.chat-meta{font-size:11px;color:#9bb0c4;margin-bottom:5px}.chat-image{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:9px;margin-top:7px}.chat-compose{display:grid;grid-template-columns:1fr auto;gap:8px}.chat-compose textarea{min-height:64px;max-height:150px}.chat-login{max-width:520px;margin:35px auto}.chat-login .field{margin:6px 0 12px}.chat-status{font-size:13px;color:var(--cyan);min-height:20px}.chat-file{font-size:12px;color:var(--muted)}
 @media(max-width:800px){.layout{display:block}.side{position:fixed;top:auto;bottom:0;height:auto;width:100%;z-index:5;padding:6px;border:0;border-top:1px solid var(--line);display:block}.brand,.foot{display:none}.navwrap{display:flex;overflow-x:auto}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}.main{padding:20px 14px 100px}h1{font-size:28px}.grid,.stats{grid-template-columns:1fr}.chartrow{grid-template-columns:90px 1fr 35px}.slot{align-items:flex-start;flex-direction:column;gap:4px}}
 
 /* Doraemon welcome companion */
 .dora-companion{position:fixed;right:22px;bottom:18px;z-index:20;display:flex;align-items:flex-end;gap:10px;max-width:min(460px,calc(100vw - 28px));pointer-events:none}.dora-companion *{pointer-events:auto}.dora-art{width:145px;height:154px;object-fit:contain;filter:drop-shadow(0 8px 12px #0008);animation:doraFloat 2.8s ease-in-out infinite;cursor:pointer}.dora-bubble{background:#f4fbff;color:#102033;border-radius:17px 17px 4px 17px;padding:13px 14px;box-shadow:0 12px 32px #0008;border:2px solid #59dce8;max-width:260px;font-size:13px}.dora-bubble b{display:block;font-size:14px;margin-bottom:4px}.dora-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.dora-actions button{border:0;border-radius:8px;padding:7px 10px;background:#0c536b;color:white;font-weight:700;cursor:pointer}.dora-actions button:last-child{background:#d9edf4;color:#123}.dora-close{float:right;border:0;background:transparent;color:#123;cursor:pointer;font-size:17px}@keyframes doraFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}@media(max-width:600px){.dora-companion{right:8px;bottom:82px;gap:3px}.dora-art{width:104px;height:116px}.dora-bubble{max-width:205px;padding:10px;font-size:12px}}
 </style></head><body><div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">YOUR PERSONAL LEARNING SYSTEM</div><h1 id="title">Overview</h1><div id="app"><p class="muted">Starting SutraOS…</p></div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -53,8 +55,89 @@ var dsa=[
 ["Pair sum using two pointers","Find a pair summing to 10 in sorted [1,2,4,6,9].","1 + 9","int l=0,r=arr.length-1;\nwhile(l<r){\n int sum=arr[l]+arr[r];\n if(sum==target) break;\n if(sum<target) l++; else r--;\n}","O(n) time, O(1) space."],
 ["Maximum sum of window k","Find max sum of 3 consecutive values in [2,1,5,1,3,2].","9","int sum=0;\nfor(int i=0;i<k;i++) sum+=arr[i];\nint best=sum;\nfor(int i=k;i<arr.length;i++){\n sum+=arr[i]-arr[i-k];\n best=Math.max(best,sum);\n}","O(n) time, O(1) space."]
 ];
-var pages=[["home","Overview"],["syllabus","Syllabus & progress"],["timetable","Study timetable"],["quiz","Quizzes"],["notes","Tasks & notes"]];
+var pages=[["home","Overview"],["syllabus","Syllabus & progress"],["timetable","Study timetable"],["quiz","Quizzes"],["chat","Group chat"],["notes","Tasks & notes"]];
 var page="home", subject="Java DSA", quizSubject="Java DSA", quizTopic="", practiceTopic="", guideShown=false, answers={}, submitted=false, store={done:{},tasks:[],notes:""};
+
+var SUPABASE_URL="https://npkmmswevtztezuwqval.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY="sb_publishable__WBxrziif-d4jwTGAXVsaA_wRswF9QN";
+var supabaseClient=window.supabase&&window.supabase.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+var chatSession=null,chatMessages=[],chatLoaded=false,chatChannel=null,chatOtpSent=false,chatStatus="";
+function chatPage(){
+ if(!supabaseClient)return '<section class="panel"><h2>Group chat unavailable</h2><p class="muted">The chat service could not load. Refresh the page and try again.</p></section>';
+ if(!chatSession)return '<section class="panel chat-login"><div class="eyebrow">SUTRAOS COMMUNITY</div><h2>Join the study group 💬</h2><p class="muted">Sign in with your email to read and send messages and share images with the group.</p><label class="muted">Your display name</label><input class="field" id="chatDisplayName" maxlength="40" placeholder="e.g. Alex" autocomplete="nickname"><label class="muted">Gmail or email address</label><input class="field" id="chatEmail" type="email" placeholder="you@gmail.com" autocomplete="email">'+(chatOtpSent?'<label class="muted">6-digit email code</label><input class="field" id="chatOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the code from your email"><button class="btn primary" id="chatVerifyOtp">Verify and join</button>':'<button class="btn primary" id="chatSendOtp">Send sign-in code</button>')+'<p class="chat-status" id="chatStatus">'+safe(chatStatus)+'</p><p class="muted" style="font-size:12px">Only signed-in users can access this shared room. Use an email address you control.</p></section>';
+ if(!chatLoaded)loadChatMessages();
+ return '<section class="panel chat-shell"><div class="chat-head"><div><div class="eyebrow">SUTRAOS COMMUNITY</div><h2>Group chat</h2><div class="muted" style="font-size:12px">Signed in as '+safe(chatSession.user.email||"student")+'</div></div><button class="btn" id="chatSignOut">Sign out</button></div><div class="chat-list" id="chatList"><p class="muted">Loading messages…</p></div><div class="chat-status" id="chatStatus">'+safe(chatStatus)+'</div><div><textarea class="field" id="chatMessage" maxlength="2000" placeholder="Write a message to the group…"></textarea><div class="chat-compose"><label class="chat-file">📷 Add image (JPG, PNG, WEBP or GIF, max 5 MB)<input class="field" id="chatImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="margin-top:6px"></label><button class="btn primary" id="chatSend" style="align-self:end">Send message</button></div></div></section>';
+}
+async function ensureChatProfile(user){
+ var display=(user.user_metadata&&user.user_metadata.display_name)||((user.email||"Student").split("@")[0])||"Student";
+ var {error}=await supabaseClient.from("profiles").upsert({id:user.id,display_name:display.slice(0,40)},{onConflict:"id"});
+ if(error)console.error("Profile setup:",error.message);
+}
+async function sendChatOtp(){
+ var email=(document.getElementById("chatEmail")||{}).value||"";
+ var display=(document.getElementById("chatDisplayName")||{}).value.trim();
+ if(!email.trim()){chatStatus="Enter your email address.";render();return;}
+ if(!display){chatStatus="Enter a display name.";render();return;}
+ chatStatus="Sending sign-in code…";
+ var {error}=await supabaseClient.auth.signInWithOtp({email:email.trim(),options:{shouldCreateUser:true,data:{display_name:display}}});
+ chatStatus=error?error.message:"If this email can receive sign-in mail, a code has been sent. Check your inbox and spam folder.";
+ chatOtpSent=!error;render();
+}
+async function verifyChatOtp(){
+ var email=(document.getElementById("chatEmail")||{}).value||"";
+ var token=(document.getElementById("chatOtp")||{}).value.trim();
+ if(!email.trim()||!token){chatStatus="Enter the email and the 6-digit code.";render();return;}
+ var {data,error}=await supabaseClient.auth.verifyOtp({email:email.trim(),token:token,type:"email"});
+ if(error){chatStatus=error.message;render();return;}
+ chatSession=data.session;chatOtpSent=false;chatStatus="Welcome to the group!";
+ if(chatSession)await ensureChatProfile(chatSession.user);
+ chatLoaded=false;render();
+}
+async function loadChatMessages(){
+ if(!supabaseClient||!chatSession||page!=="chat")return;
+ chatLoaded=true;
+ var {data,error}=await supabaseClient.from("chat_messages").select("id,user_id,body,image_path,created_at").order("created_at",{ascending:true}).limit(100);
+ if(error){chatStatus="Could not load messages: "+error.message;var st=document.getElementById("chatStatus");if(st)st.textContent=chatStatus;return;}
+ var rows=data||[],ids=[...new Set(rows.map(function(m){return m.user_id;}))],names={};
+ if(ids.length){var p=await supabaseClient.from("profiles").select("id,display_name").in("id",ids);(p.data||[]).forEach(function(x){names[x.id]=x.display_name;});}
+ var rendered=[];
+ for(var i=0;i<rows.length;i++){
+  var m=rows[i],img="";
+  if(m.image_path){var signed=await supabaseClient.storage.from("sutra-chat-images").createSignedUrl(m.image_path,3600);if(!signed.error&&signed.data)img=signed.data.signedUrl;}
+  var own=m.user_id===chatSession.user.id;
+  rendered.push('<article class="chat-message '+(own?'mine':'')+'"><div class="chat-meta">'+safe(own?"You":(names[m.user_id]||"Student"))+' · '+new Date(m.created_at).toLocaleString()+'</div>'+(m.body?'<div>'+safe(m.body).replace(/\n/g,"<br>")+'</div>':'')+(img?'<img class="chat-image" src="'+safe(img)+'" alt="Shared image" loading="lazy">':'')+'</article>');
+ }
+ var list=document.getElementById("chatList");
+ if(list){list.innerHTML=rendered.join("")||'<p class="muted">No messages yet. Start the conversation!</p>';list.scrollTop=list.scrollHeight;}
+}
+async function sendChatMessage(){
+ if(!chatSession)return;
+ var input=document.getElementById("chatMessage"),fileInput=document.getElementById("chatImage");
+ var body=input?input.value.trim():"",file=fileInput&&fileInput.files?fileInput.files[0]:null;
+ if(!body&&!file){chatStatus="Write a message or choose an image.";render();return;}
+ if(body.length>2000){chatStatus="Messages must be 2,000 characters or less.";return;}
+ var imagePath=null;
+ if(file){
+  var allowed=["image/jpeg","image/png","image/webp","image/gif"];
+  if(!allowed.includes(file.type)||file.size>5*1024*1024){chatStatus="Choose a JPG, PNG, WEBP or GIF image under 5 MB.";var el=document.getElementById("chatStatus");if(el)el.textContent=chatStatus;return;}
+  var ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"})[file.type];
+  imagePath=chatSession.user.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  chatStatus="Uploading image…";var st=document.getElementById("chatStatus");if(st)st.textContent=chatStatus;
+  var up=await supabaseClient.storage.from("sutra-chat-images").upload(imagePath,file,{contentType:file.type,upsert:false});
+  if(up.error){chatStatus="Image upload failed: "+up.error.message;if(st)st.textContent=chatStatus;return;}
+ }
+ var result=await supabaseClient.from("chat_messages").insert({user_id:chatSession.user.id,body:body||null,image_path:imagePath});
+ if(result.error){chatStatus="Could not send message: "+result.error.message;var status=document.getElementById("chatStatus");if(status)status.textContent=chatStatus;return;}
+ if(input)input.value="";if(fileInput)fileInput.value="";chatStatus="";await loadChatMessages();
+}
+async function signOutChat(){
+ await supabaseClient.auth.signOut();chatSession=null;chatLoaded=false;chatMessages=[];chatStatus="You have signed out.";if(chatChannel){supabaseClient.removeChannel(chatChannel);chatChannel=null;}render();
+}
+if(supabaseClient){
+ supabaseClient.auth.getSession().then(async function(r){chatSession=r.data.session;if(chatSession)await ensureChatProfile(chatSession.user);if(page==="chat")render();});
+ supabaseClient.auth.onAuthStateChange(function(event,session){chatSession=session;if(session){ensureChatProfile(session.user).then(function(){chatLoaded=false;if(page==="chat")render();});}else{chatLoaded=false;if(page==="chat")render();}});
+}
+
 try { var saved=JSON.parse(localStorage.getItem("sutraos-data")||"{}"); if(saved&&typeof saved==="object") store=Object.assign(store,saved); } catch(e) {}
 if(!store.done||typeof store.done!=="object") store.done={};
 if(!Array.isArray(store.tasks)) store.tasks=[];
@@ -90,10 +173,11 @@ else code="const button = document.querySelector('#action');\nconst output = doc
 return '<section class="panel"><div class="eyebrow">'+safe(subjectName)+' · '+safe(coName)+'</div><h2>'+safe(topicName)+'</h2><p class="muted">Try each task before opening the example. Write your own answer, then compare.</p><h2>Practice questions and tasks</h2>'+qs.map(function(q,i){return '<div class="question"><b>Task '+(i+1)+': '+safe(q[0])+'</b><p>'+safe(q[1])+'</p><p class="muted">Hint: '+safe(q[2])+'</p><textarea class="field" placeholder="Write your answer or code here..."></textarea></div>';}).join("")+'<h2>Understand the code</h2><p class="muted">'+(dsaSubject?'Java example. Add a class and main method when you run a standalone program.':'Web example. Put HTML in the page, CSS in a stylesheet, and JavaScript after the elements it uses.')+'</p><details open><summary class="btn">Show code example</summary><pre>'+safe(code)+'</pre></details><button class="btn" id="backToSyllabus">← Back to syllabus</button></section>';
 }
 function notesPage(){var out='<div class="grid"><section class="panel"><h2>My tasks</h2><div class="row"><input class="field" id="taskInput" placeholder="Add a study task"><button class="btn primary" id="addTask">Add</button></div>';if(store.tasks.length===0)out+='<p class="muted">No tasks yet.</p>';store.tasks.forEach(function(t,i){out+='<label class="topic"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+'><span>'+safe(t.text)+'</span><button class="btn" data-remove="'+i+'">×</button></label>';});out+='</section><section class="panel"><h2>My notes</h2><textarea class="field" id="notes" placeholder="Write your notes here...">'+safe(store.notes)+'</textarea><p class="muted" id="saveStatus">Saved in this browser.</p></section></div><section class="panel"><button class="btn" id="backup">Download progress backup</button></section>';return out;}
-function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",timetable:"Study timetable",quiz:"Quizzes",dsa:"DSA practice",notes:"Tasks & notes",practice:"Topic practice"};document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,timetable:timetable,quiz:quizPage,notes:notesPage};document.getElementById("app").innerHTML=practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]();document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
+function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",timetable:"Study timetable",quiz:"Quizzes",chat:"Group chat",notes:"Tasks & notes",practice:"Topic practice"};document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,timetable:timetable,quiz:quizPage,chat:chatPage,notes:notesPage};document.getElementById("app").innerHTML=practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]();document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
 document.getElementById("nav").innerHTML=pages.map(function(p){return '<button class="nav" data-page="'+p[0]+'">'+p[1]+'</button>';}).join("");
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-page]");if(b){practiceTopic="";page=b.getAttribute("data-page");render();}});
 document.getElementById("app").addEventListener("click",function(e){
+if(e.target.id==="chatSendOtp"){sendChatOtp();return;}if(e.target.id==="chatVerifyOtp"){verifyChatOtp();return;}if(e.target.id==="chatSend"){sendChatMessage();return;}if(e.target.id==="chatSignOut"){signOutChat();return;}
 var s=e.target.closest("[data-subject]");if(s){subject=s.getAttribute("data-subject");page="syllabus";practiceTopic="";render();return;}var tp=e.target.closest("[data-topic-practice]");if(tp){practiceTopic=tp.getAttribute("data-topic-practice");page="practice";render();return;}if(e.target.id==="backToSyllabus"){practiceTopic="";page="syllabus";render();return;}
 var tq=e.target.closest("[data-topic-quiz]");if(tq){quizTopic=tq.getAttribute("data-topic-quiz");guideShown=false;page="quiz";submitted=false;answers={};render();return;}if(e.target.id==="revealGuide"){guideShown=true;render();return;}if(e.target.id==="clearTopicQuiz"){quizTopic="";guideShown=false;render();return;}if(e.target.id==="submitQuiz"){submitted=true;render();return;}
 if(e.target.id==="resetQuiz"){answers={};submitted=false;render();return;}
