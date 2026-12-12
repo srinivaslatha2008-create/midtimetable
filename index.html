@@ -91,23 +91,32 @@ async function registerChatAccount(){
  var id=idEl?idEl.value.trim():"",password=pwEl?pwEl.value:"";
  if(!/^[A-Za-z0-9_]{3,20}$/.test(id)){chatStatus="Profile ID must be 3–20 characters using letters, numbers or underscore.";render();return;}
  if(password.length<8||password.length>72){chatStatus="Password must be between 8 and 72 characters.";render();return;}
- chatStatus="Creating your account…";render();
- var result=await supabaseClient.auth.signUp({email:chatEmailForId(id),password:password,options:{data:{profile_id:id}}});
- if(result.error){chatStatus=result.error.message;render();return;}
- if(!result.data.session||!result.data.user){chatStatus="Account created, but sign-in is waiting for email confirmation. The SutraOS project must have email confirmation disabled. Ask the project owner to turn off Authentication → Providers → Email → Confirm email.";render();return;}
- var profile=await supabaseClient.from("profiles").upsert({id:result.data.user.id,profile_id:id,display_name:id},{onConflict:"id"});
- if(profile.error){chatStatus="Account was created, but its Profile ID could not be saved: "+profile.error.message;render();return;}
- chatUser=result.data.user;chatProfileId=id;chatAuthReady=true;chatStatus="Account created. Welcome to SutraOS!";chatLoaded=false;render();
+ var status=document.getElementById("chatStatus"),button=document.getElementById("chatRegister");
+ if(button)button.disabled=true;
+ chatStatus="Creating your account…";if(status)status.textContent=chatStatus;
+ try{
+  var result=await supabaseClient.auth.signUp({email:chatEmailForId(id),password:password,options:{data:{profile_id:id}}});
+  if(result.error)throw result.error;
+  if(!result.data.session||!result.data.user){chatStatus="Supabase is still asking for email confirmation. Disable Confirm email in Authentication → Providers → Email, then try again.";render();return;}
+  var profile=await supabaseClient.from("profiles").upsert({id:result.data.user.id,profile_id:id,display_name:id},{onConflict:"id"});
+  if(profile.error)throw profile.error;
+  chatUser=result.data.user;chatProfileId=id;chatAuthReady=true;chatStatus="Account created. Welcome to SutraOS!";chatLoaded=false;render();
+ }catch(error){
+  chatStatus="Could not create account: "+(error&&error.message?error.message:"Unknown error. Please refresh and try again.");
+  render();
+ }
 }
 async function signInChatAccount(){
  var idEl=document.getElementById("chatProfileId"),pwEl=document.getElementById("chatPassword");
  var id=idEl?idEl.value.trim():"",password=pwEl?pwEl.value:"";
  if(!/^[A-Za-z0-9_]{3,20}$/.test(id)||!password){chatStatus="Enter your Profile ID and password.";render();return;}
- chatStatus="Signing in…";render();
- var result=await supabaseClient.auth.signInWithPassword({email:chatEmailForId(id),password:password});
- if(result.error){chatStatus="Profile ID or password is incorrect.";render();return;}
- var p=await supabaseClient.from("profiles").select("profile_id").eq("id",result.data.user.id).maybeSingle();
- chatUser=result.data.user;chatProfileId=p.data&&p.data.profile_id?p.data.profile_id:id;chatAuthReady=true;chatStatus="Signed in successfully.";chatLoaded=false;render();
+ chatStatus="Signing in…";var status=document.getElementById("chatStatus");if(status)status.textContent=chatStatus;
+ try{
+  var result=await supabaseClient.auth.signInWithPassword({email:chatEmailForId(id),password:password});
+  if(result.error)throw result.error;
+  var p=await supabaseClient.from("profiles").select("profile_id").eq("id",result.data.user.id).maybeSingle();
+  chatUser=result.data.user;chatProfileId=p.data&&p.data.profile_id?p.data.profile_id:id;chatAuthReady=true;chatStatus="Signed in successfully.";chatLoaded=false;render();
+ }catch(error){chatStatus="Sign-in failed: "+(error&&error.message?error.message:"Please check your Profile ID and password.");render();}
 }
 async function loadChatMessages(){
  if(!supabaseClient||page!=="chat"||!chatUser)return;
