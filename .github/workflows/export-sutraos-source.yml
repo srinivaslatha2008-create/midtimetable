@@ -1,0 +1,98 @@
+name: Export SutraOS source ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the repository source
+        uses: actions/checkout@v4
+
+      - name: Add beginner-friendly explanations
+        run: |
+          cat > CODE-TOUR.md <<'EOF'
+          # SutraOS — Beginner Code Tour
+
+          Welcome! This folder is a backup of the SutraOS project from GitHub.
+
+          ## Start here
+          - `index.html` is the actual website. It contains the page structure, design, styles and JavaScript.
+          - `README.md` is the short project overview.
+          - `index-explained.html` is the same website source with extra comments inserted to explain important sections.
+          - This file explains what to look for and what each part does.
+
+          ## How the code is organized
+          1. **HTML page structure** — the navigation, page title and main app area.
+          2. **CSS styles** — colours, cards, buttons, mobile layout and Doraemon companion.
+          3. **Syllabus data** — the subjects and topics shown in the checklist.
+          4. **Quiz data** — multiple-choice questions and their correct answers.
+          5. **DSA practice data** — sample Java exercises, expected output and complexity.
+          6. **Supabase setup** — the project URL and publishable browser key used by the group chat.
+          7. **Account functions** — create account, sign in and sign out using Profile ID and password.
+          8. **Chat functions** — load messages, upload images and send messages.
+          9. **Local progress storage** — saves checklist progress, tasks and notes in this browser.
+          10. **Render and event handlers** — decide which screen appears and respond to clicks.
+
+          ## Important concepts in simple words
+          - **Frontend:** the part students see and click.
+          - **Backend:** the online services that store accounts and shared chat data.
+          - **Database:** organized tables where shared information is stored.
+          - **API:** a way for the website to ask another service to do something.
+          - **Supabase publishable key:** designed to be used in browser code. Never put a Supabase service-role key or password in this file.
+          - **localStorage:** saves data only in the current browser profile. It does not automatically sync notes or checklist progress between devices.
+          - **Realtime:** lets the app hear about new group-chat messages.
+
+          ## How to open the project
+          1. Extract the ZIP folder.
+          2. Open `index.html` in Chrome or Edge to view the static parts.
+          3. The group chat needs an internet connection and the configured Supabase project.
+          4. To make changes that go live, edit the project in GitHub. Vercel deploys changes pushed to the connected production branch.
+
+          ## Safety reminders
+          - Never save passwords, service-role keys, private API keys or database secrets in frontend code.
+          - The browser key in this project is a publishable key; database security must be enforced by Supabase Row Level Security policies.
+          - Keep a second backup of this ZIP somewhere safe. Do not rely only on a USB drive.
+          EOF
+
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          notes = [
+            ("<style>", "<!-- CODE GUIDE: CSS below controls the colours, layout, cards, buttons and mobile responsiveness. -->\n<style>"),
+            ("<script>\n(function(){\n\"use strict\";\nvar syllabus=", "<!-- CODE GUIDE: Main app JavaScript starts here. The syllabus object is the subject/topic data shown in the app. -->\n<script>\n(function(){\n\"use strict\";\nvar syllabus="),
+            ("var quizzes=", "// QUIZ DATA: Each question stores its text, choices, correct-choice index and explanation.\nvar quizzes="),
+            ("var dsa=", "// DSA PRACTICE DATA: Sample exercises, expected outputs, Java solutions and complexity notes.\nvar dsa="),
+            ("var SUPABASE_URL=", "// SUPABASE CONFIG: Public project URL and publishable key. Never place a service-role key here.\nvar SUPABASE_URL="),
+            ("function chatEmailForId", "// ACCOUNT HELPERS: A Profile ID is mapped to an internal alias for Supabase password authentication. Students do not type an email.\nfunction chatEmailForId"),
+            ("async function registerChatAccount", "// CREATE ACCOUNT: Validates the Profile ID/password, asks Supabase to create the account, then saves the profile.\nasync function registerChatAccount"),
+            ("async function signInChatAccount", "// SIGN IN: Checks the Profile ID/password against Supabase Auth.\nasync function signInChatAccount"),
+            ("async function loadChatMessages", "// LOAD CHAT: Reads recent shared messages and creates temporary URLs for private images.\nasync function loadChatMessages"),
+            ("async function sendChatMessage", "// SEND CHAT: Checks text/image limits, uploads an image if selected, then inserts the message row.\nasync function sendChatMessage"),
+            ("function save()", "// LOCAL SAVE: Stores this browser's study progress, tasks and notes in localStorage.\nfunction save()"),
+            ("function render()", "// SCREEN RENDERING: Builds the visible page for the currently selected section.\nfunction render()"),
+            ("<div class=\"dora-companion\"", "<!-- DORAEMON COMPANION: Welcome message, motivation buttons and spoken encouragement. -->\n<div class=\"dora-companion\""),
+          ]
+          for old, new in notes:
+              if old in s:
+                  s = s.replace(old, new, 1)
+          Path("index-explained.html").write_text(s, encoding="utf-8")
+          PY
+
+      - name: Create source ZIP
+        run: |
+          zip -r SutraOS-Source-With-Guide.zip index.html index-explained.html README.md CODE-TOUR.md
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SutraOS-Source-With-Guide
+          path: SutraOS-Source-With-Guide.zip
+          retention-days: 30
