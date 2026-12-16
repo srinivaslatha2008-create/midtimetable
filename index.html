@@ -124,15 +124,15 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 
 /* SUTRAOS CREATIVE-STUDIO INTRO — responsive editorial hero */
 .is-home #title,.is-home .main>.eyebrow{display:none}
-.intro-stage{position:relative;isolation:isolate;overflow:hidden;margin:8px 0 25px;padding:26px 30px 20px;border-radius:25px;background:#f7f8f5;color:#111812;border:1px solid #e2e8e2;box-shadow:0 24px 70px #0006}
-.intro-stage:before{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:44%;height:210px;background:radial-gradient(ellipse at center,#d9e5db 0,transparent 68%);opacity:.75}
-.intro-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#25362b;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.intro-stage{position:relative;isolation:isolate;overflow:hidden;margin:8px 0 25px;padding:26px 30px 20px;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,rgba(37,116,67,.34),transparent 58%),linear-gradient(145deg,rgba(10,34,22,.98),rgba(3,12,8,.98));color:#eaffef;border:1px solid #286343;box-shadow:0 24px 70px #0009,inset 0 1px rgba(190,255,211,.08)}
+.intro-stage:before{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:44%;height:210px;background:radial-gradient(ellipse at center,rgba(55,155,91,.28) 0,transparent 68%);opacity:.9}
+.intro-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#d9f5e1;font-size:10px;font-weight:800;letter-spacing:1.8px}
 .intro-brand{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;background:#101712;color:#f4fff6;box-shadow:0 5px 16px #0002}
-.intro-topnote{color:#6b776d;font-size:9px}
+.intro-topnote{color:#9abca4;font-size:9px}
 .intro-copy{max-width:780px;margin:52px auto 30px;text-align:center}
-.intro-kicker{color:#64806b;font-size:10px;font-weight:800;letter-spacing:3px}
-.intro-copy h2{margin:10px 0 12px;color:#111812;font-size:clamp(38px,5.2vw,70px);font-weight:650;line-height:.99;letter-spacing:-.065em}
-.intro-copy p{max-width:480px;margin:0 auto;color:#68746a;font-size:14px;line-height:1.65}
+.intro-kicker{color:#7fe8a1;font-size:10px;font-weight:800;letter-spacing:3px}
+.intro-copy h2{margin:10px 0 12px;color:#effff3;font-size:clamp(38px,5.2vw,70px);font-weight:650;line-height:.99;letter-spacing:-.065em}
+.intro-copy p{max-width:480px;margin:0 auto;color:#b1cbb8;font-size:14px;line-height:1.65}
 .intro-gallery{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,22px);min-height:250px;padding:12px 0 20px;perspective:1000px}
 .intro-card{position:relative;display:flex;flex:1 1 0;flex-direction:column;justify-content:space-between;min-width:0;max-width:205px;height:218px;padding:13px;border:1px solid #ffffff8a;border-radius:13px;overflow:hidden;text-align:left;color:#fff;cursor:pointer;box-shadow:0 14px 28px #18251b26;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .intro-card:hover{z-index:3;transform:translateY(-17px) rotate(0deg) scale(1.045);box-shadow:0 25px 42px #18251b38}
@@ -166,6 +166,9 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 .nav.active{background:linear-gradient(110deg,#123d28,#174d30);box-shadow:inset 0 0 0 1px #67e99555,0 0 18px #22c55e24;transform:translateX(3px)}
 .nav.active:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:9px;background:#78ffa8;box-shadow:0 0 14px #78ffa8}
 @media(max-width:800px){.nav.active{transform:translateY(-3px) scale(1.015)}.nav.active:after{inset:0 18% auto;width:auto;height:2px}}
+
+.app-back{margin:4px 0 12px;border-radius:999px;background:rgba(12,48,29,.92);border-color:#3d8056;color:#dfffea}.app-back:hover{background:#17452b;color:#fff;transform:translateX(-2px)}
+@media(max-width:600px){.app-back{margin:10px 0 8px;padding:8px 13px;min-height:36px}.intro-stage{background:radial-gradient(ellipse at 50% 0%,rgba(37,116,67,.3),transparent 58%),linear-gradient(145deg,#0b2418,#030c08);padding:20px 14px 17px}.intro-copy{margin:35px auto 22px}.intro-copy h2{color:#effff3}.intro-gallery{padding-bottom:14px}}
 </style></head><body>
 <div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
 
@@ -367,10 +370,11 @@ return '<section class="panel"><div class="eyebrow">'+safe(subjectName)+' · '+s
 }
 function notesPage(){var out='<div class="grid"><section class="panel"><h2>My tasks</h2><div class="row"><input class="field" id="taskInput" placeholder="Add a study task"><button class="btn primary" id="addTask">Add</button></div>';if(store.tasks.length===0)out+='<p class="muted">No tasks yet.</p>';store.tasks.forEach(function(t,i){out+='<label class="topic"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+'><span>'+safe(t.text)+'</span><button class="btn" data-remove="'+i+'">×</button></label>';});out+='</section><section class="panel"><h2>My notes</h2><textarea class="field" id="notes" placeholder="Write your notes here...">'+safe(store.notes)+'</textarea><p class="muted" id="saveStatus">Saved in this browser.</p></section></div><section class="panel"><button class="btn" id="backup">Download progress backup</button></section>';return out;}
 // SCREEN RENDERING: Builds the visible page for the currently selected section.
-function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",chat:"Group chat",notes:"Tasks & notes",practice:"Topic practice"};document.body.classList.toggle("is-home",page==="home"&&!practiceTopic);document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,chat:chatPage,notes:notesPage};document.getElementById("app").innerHTML=practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]();document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
+function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",chat:"Group chat",notes:"Tasks & notes",practice:"Topic practice"};document.body.classList.toggle("is-home",page==="home"&&!practiceTopic);document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,chat:chatPage,notes:notesPage};document.getElementById("app").innerHTML=(page!=="home"?'<button class="btn app-back" id="appBack" type="button">← Back to Overview</button>':"")+(practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]());document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
 document.getElementById("nav").innerHTML=pages.map(function(p){return '<button class="nav" data-page="'+p[0]+'">'+p[1]+'</button>';}).join("");
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-page]");if(b){practiceTopic="";page=b.getAttribute("data-page");render();}});
 document.getElementById("app").addEventListener("click",function(e){
+if(e.target.id==="appBack"){page="home";practiceTopic="";render();return;}
 if(e.target.id==="chatRegister"){registerChatAccount();return;}if(e.target.id==="chatLogin"){signInChatAccount();return;}if(e.target.id==="chatLogout"){signOutChat();return;}if(e.target.id==="chatSend"){sendChatMessage();return;}
 var s=e.target.closest("[data-subject]");if(s){subject=s.getAttribute("data-subject");page="syllabus";practiceTopic="";render();return;}var tp=e.target.closest("[data-topic-practice]");if(tp){practiceTopic=tp.getAttribute("data-topic-practice");page="practice";render();return;}if(e.target.id==="backToSyllabus"){practiceTopic="";page="syllabus";render();return;}
 var tq=e.target.closest("[data-topic-quiz]");if(tq){quizTopic=tq.getAttribute("data-topic-quiz");guideShown=false;page="quiz";submitted=false;answers={};render();return;}if(e.target.id==="revealGuide"){guideShown=true;render();return;}if(e.target.id==="clearTopicQuiz"){quizTopic="";guideShown=false;render();return;}if(e.target.id==="submitQuiz"){submitted=true;render();return;}
