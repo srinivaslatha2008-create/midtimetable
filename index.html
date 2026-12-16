@@ -116,30 +116,8 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 @media(max-width:600px){.helper-log{height:200px}.helper-compose{grid-template-columns:1fr}.helper-compose button{width:100%}}
 
 
-/* SUTRAOS OPENING LIGHTNING STORM */
-#sutraStormIntro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 78%,#123b27 0,transparent 48%),linear-gradient(180deg,#010604 0%,#07170f 55%,#020604 100%);transition:opacity .8s ease,visibility .8s ease}
-#sutraStormIntro.done{opacity:0;visibility:hidden;pointer-events:none}
-#sutraStormIntro:before,#sutraStormIntro:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 22% 35%,#254d39 0,transparent 28%),radial-gradient(ellipse at 76% 25%,#1b392b 0,transparent 32%),radial-gradient(ellipse at 50% 60%,#102b1e 0,transparent 38%);filter:blur(25px);animation:stormDrift 7s ease-in-out infinite alternate}
-#sutraStormIntro:after{opacity:.45;transform:scale(1.2);animation-duration:10s}
-#sutraStormIntro .storm-flash{position:absolute;inset:0;background:#dffff0;opacity:0;animation:stormPulse 3.1s linear infinite}
-#sutraStormIntro .storm-bolt{position:absolute;top:-8%;left:48%;width:min(30vw,240px);height:75%;filter:drop-shadow(0 0 18px #baffd2);opacity:0;animation:boltStrike 3.1s steps(1,end) infinite}
-#sutraStormIntro .storm-bolt path{fill:#e8fff0}
-#sutraStormIntro .storm-title{position:relative;z-index:2;text-align:center;padding:24px;text-shadow:0 0 20px #54e88999}
-#sutraStormIntro .storm-title strong{display:block;color:#eaffef;font-size:clamp(34px,8vw,76px);font-weight:950;letter-spacing:.16em}
-#sutraStormIntro .storm-title span{display:block;margin-top:12px;color:#91ffb5;font-size:clamp(10px,2vw,14px);letter-spacing:.32em;font-weight:800}
-#sutraStormIntro .storm-skip{position:absolute;z-index:3;bottom:32px;right:26px;border:1px solid #5b9a70;border-radius:30px;background:#06150ddd;color:#dfffea;padding:10px 17px;font:inherit;cursor:pointer}
-@keyframes stormDrift{from{transform:translate3d(-3%,1%,0) scale(1)}to{transform:translate3d(4%,-2%,0) scale(1.12)}}
-@keyframes stormPulse{0%,18%,20%,54%,56%,100%{opacity:0}19%,55%{opacity:.24}57%{opacity:.08}}
-@keyframes boltStrike{0%,18%,20%,54%,56%,100%{opacity:0}19%{opacity:1}55%{opacity:.8}}
-@media(prefers-reduced-motion:reduce){#sutraStormIntro:before,#sutraStormIntro:after,#sutraStormIntro .storm-flash,#sutraStormIntro .storm-bolt{animation:none}}
-
 </style></head><body>
-<div id="sutraStormIntro" role="status" aria-label="SutraOS opening storm">
-  <div class="storm-flash"></div>
-  <svg class="storm-bolt" viewBox="0 0 220 620" aria-hidden="true"><path d="M126 0 45 260 105 247 58 620 190 205 124 226 176 0Z"/></svg>
-  <div class="storm-title"><strong>SUTRAOS</strong><span>THE STORM IS COMING</span></div>
-  <button class="storm-skip" id="sutraStormSkip" type="button">Enter app ↗</button>
-</div><div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
+<div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
 
 <section class="helper">
 <button class="helper-launch" id="helperToggle" type="button"><span><strong>✦ SutraOS Assistant</strong><small>Ask me how to use the app — I'm here to help!</small></span><span id="helperChevron">＋</span></button>
