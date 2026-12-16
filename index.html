@@ -317,19 +317,7 @@ var qs=sets[subjectName][co]||[],code="";
 if(dsaSubject){if(co==="CO1")code="int operations = 0;\nfor (int i = 0; i < n; i++) {\n    operations++;\n}\nSystem.out.println(operations); // n operations";
 else if(co==="CO2")code="static int factorial(int n) {\n    if (n <= 1) return 1; // base case\n    return n * factorial(n - 1);\n}";
 else code="int[] arr = {2, 4, 2, 7, 4};\nHashMap<Integer, Integer> freq = new HashMap<>();\nfor (int x : arr) {\n    freq.put(x, freq.getOrDefault(x, 0) + 1);\n}\nSystem.out.println(freq);";
-}else{if(co==="CO1")code="<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Practice page</title>\n</head>\n<body>\n  <main>\n    <h1>My practice page</h1>\n    <p>Accessible, meaningful content.</p>\n  </main>\n
-<script>
-(function(){
-  var intro=document.getElementById("sutraStormIntro");
-  if(!intro)return;
-  function closeIntro(){intro.classList.add("done");window.setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},900);}
-  document.getElementById("sutraStormSkip").addEventListener("click",closeIntro);
-  window.setTimeout(closeIntro,3200);
-})();
-</script>
-
-</body>\n</html>";
-else if(co==="CO2")code=".card {\n  display: flex;\n  gap: 1rem;\n  padding: 1rem;\n  max-width: 100%;\n}\n@media (max-width: 600px) {\n  .card { flex-direction: column; }\n}";
+}else{if(co==="CO1")code="<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Practice page</title>\n</head>\n<body>\n  <main>\n    <h1>My practice page</h1>\n    <p>Accessible, meaningful content.</p>\n  </main>\n</body>\n</html>";else if(co==="CO2")code=".card {\n  display: flex;\n  gap: 1rem;\n  padding: 1rem;\n  max-width: 100%;\n}\n@media (max-width: 600px) {\n  .card { flex-direction: column; }\n}";
 else code="const button = document.querySelector('#action');\nconst output = document.querySelector('#output');\nbutton.addEventListener('click', () => {\n  output.textContent = 'You clicked the button!';\n});";}
 return '<section class="panel"><div class="eyebrow">'+safe(subjectName)+' · '+safe(coName)+'</div><h2>'+safe(topicName)+'</h2><p class="muted">Try each task before opening the example. Write your own answer, then compare.</p><h2>Practice questions and tasks</h2>'+qs.map(function(q,i){return '<div class="question"><b>Task '+(i+1)+': '+safe(q[0])+'</b><p>'+safe(q[1])+'</p><p class="muted">Hint: '+safe(q[2])+'</p><textarea class="field" placeholder="Write your answer or code here..."></textarea></div>';}).join("")+'<h2>Understand the code</h2><p class="muted">'+(dsaSubject?'Java example. Add a class and main method when you run a standalone program.':'Web example. Put HTML in the page, CSS in a stylesheet, and JavaScript after the elements it uses.')+'</p><details open><summary class="btn">Show code example</summary><pre>'+safe(code)+'</pre></details><button class="btn" id="backToSyllabus">← Back to syllabus</button></section>';
 }
