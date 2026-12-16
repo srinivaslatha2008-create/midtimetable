@@ -116,13 +116,14 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 @media(max-width:600px){.helper-log{height:200px}.helper-compose{grid-template-columns:1fr}.helper-compose button{width:100%}}
 
 </style></head><body><div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
+
 <section class="helper">
 <button class="helper-launch" id="helperToggle" type="button"><span><strong>✦ SutraOS Assistant</strong><small>Ask me how to use the app — I'm here to help!</small></span><span id="helperChevron">＋</span></button>
 <div class="helper-panel" id="helperPanel">
 <div><b>Hey! Welcome to SutraOS 👋</b><div class="muted" style="font-size:12px">I can explain the features and help you find your way around.</div></div>
 <div class="helper-log" id="helperLog" aria-live="polite"><div class="helper-msg">Hi! I'm your SutraOS guide. Ask me about the syllabus, progress tracker, group chat, tasks, notes, or how this app works. 📚</div></div>
 <div class="helper-compose"><input class="field" id="helperInput" maxlength="500" placeholder="Ask something about SutraOS…"><button class="btn primary" id="helperSend" type="button">Send</button></div>
-<div class="helper-note" id="helperStatus">Please keep the conversation respectful. Sexual content is not allowed.</div>
+<div class="helper-note" id="helperStatus">Please keep the conversation respectful. Inappropriate sexual content is not allowed.</div>
 </div></section><div id="app"><p class="muted">Starting SutraOS…</p></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <!-- CODE GUIDE: Main app JavaScript starts here. The syllabus object is the subject/topic data shown in the app. -->
@@ -314,45 +315,7 @@ var qs=sets[subjectName][co]||[],code="";
 if(dsaSubject){if(co==="CO1")code="int operations = 0;\nfor (int i = 0; i < n; i++) {\n    operations++;\n}\nSystem.out.println(operations); // n operations";
 else if(co==="CO2")code="static int factorial(int n) {\n    if (n <= 1) return 1; // base case\n    return n * factorial(n - 1);\n}";
 else code="int[] arr = {2, 4, 2, 7, 4};\nHashMap<Integer, Integer> freq = new HashMap<>();\nfor (int x : arr) {\n    freq.put(x, freq.getOrDefault(x, 0) + 1);\n}\nSystem.out.println(freq);";
-}else{if(co==="CO1")code="<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Practice page</title>\n</head>\n<body>\n  <main>\n    <h1>My practice page</h1>\n    <p>Accessible, meaningful content.</p>\n  </main>\n
-<script>
-(function(){
-var panel=document.getElementById("helperPanel"),toggle=document.getElementById("helperToggle"),log=document.getElementById("helperLog"),input=document.getElementById("helperInput"),status=document.getElementById("helperStatus"),warnings=0,locked=false;
-function add(text,who){var d=document.createElement("div");d.className="helper-msg"+(who==="user"?" user":"");d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
-function answer(q){
-var t=q.toLowerCase();
-if(/\b(hi|hello|hey|hii)\b/.test(t))return "Hey! 👋 Welcome to SutraOS. I'm your study-app guide. Ask me about any feature and I'll help you.";
-if(t.includes("sutraos")||t.includes("what is this")||t.includes("about app")||t.includes("about this app"))return "SutraOS is a student study companion. It brings your subject syllabus, topic-completion tracking, progress overview, group chat, and personal tasks and notes together in one place.";
-if(t.includes("syllabus")||t.includes("subject")||t.includes("co1")||t.includes("co2")||t.includes("co3"))return "Open **Syllabus & Progress** from the navigation. Choose a subject, expand the CO sections, and tick topics as you complete them. Your progress chart updates from the topics you mark.";
-if(t.includes("progress")||t.includes("track")||t.includes("checkbox"))return "Go to Syllabus & Progress and tick a topic after studying it. The app uses those checkboxes to show your completed-topic progress.";
-if(t.includes("group")||t.includes("chat")||t.includes("message"))return "Open **Group Chat** from the navigation. Sign in with your profile ID and password, then send a message to the SutraOS community. You can also attach supported images.";
-if(t.includes("task")||t.includes("note"))return "Open **Tasks & Notes** to keep your personal study tasks and notes together. Your study data is saved in this browser.";
-if(t.includes("mobile")||t.includes("install")||t.includes("shortcut")||t.includes("home screen"))return "On your phone, open SutraOS in your browser menu and choose Add to Home screen or Install app if your browser offers it. This creates a shortcut for quick access.";
-if(t.includes("login")||t.includes("password")||t.includes("profile id")||t.includes("account"))return "Group Chat uses a profile ID and password to sign in. Keep your password private and use the sign-in or account-creation option shown on the Group Chat page.";
-if(t.includes("timetable")||t.includes("quiz"))return "Those sections have been removed from the current SutraOS navigation. The main areas are Overview, Syllabus & Progress, Group Chat, and Tasks & Notes.";
-if(t.includes("save")||t.includes("data")||t.includes("sync"))return "Syllabus progress, tasks and notes are saved in your current browser. Group Chat messages are stored through the app's Supabase service. Local study data may not automatically sync to another device.";
-if(t.includes("help")||t.includes("how"))return "Of course! Try asking: “How do I track syllabus progress?”, “How do I join Group Chat?”, or “Where do I save notes?”";
-return "I can help with SutraOS features such as Overview, Syllabus & Progress, Group Chat, Tasks & Notes, login, and installing the app. Could you ask your question specifically about one of these?";
-}
-function send(){
-if(locked){status.textContent="This assistant chat is locked for this session.";return;}
-var q=input.value.trim();if(!q)return;
-add(q,"user");input.value="";
-if(/(sex|sexual|porn|nude|naked|erotic|explicit)/i.test(q)){
-warnings++;
-if(warnings<=2){add("⚠️ Warning "+warnings+"/2: Please keep this assistant chat appropriate and focused on SutraOS. Sexual messages are not allowed.");status.textContent="Warning "+warnings+" of 2."; }
-else{locked=true;add("This assistant chat is now locked after repeated inappropriate messages. Please use SutraOS respectfully.");status.textContent="Chat locked for this browser session.";}
-return;
-}
-add(answer(q),"bot");
-}
-toggle.addEventListener("click",function(){panel.classList.toggle("open");document.getElementById("helperChevron").textContent=panel.classList.contains("open")?"−":"＋";if(panel.classList.contains("open"))input.focus();});
-document.getElementById("helperSend").addEventListener("click",send);
-input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send();}});
-})();
-</script>
-
-</body>\n</html>";
+}else{if(co==="CO1")code="<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Practice page</title>\n</head>\n<body>\n  <main>\n    <h1>My practice page</h1>\n    <p>Accessible, meaningful content.</p>\n  </main>\n</body>\n</html>";
 else if(co==="CO2")code=".card {\n  display: flex;\n  gap: 1rem;\n  padding: 1rem;\n  max-width: 100%;\n}\n@media (max-width: 600px) {\n  .card { flex-direction: column; }\n}";
 else code="const button = document.querySelector('#action');\nconst output = document.querySelector('#output');\nbutton.addEventListener('click', () => {\n  output.textContent = 'You clicked the button!';\n});";}
 return '<section class="panel"><div class="eyebrow">'+safe(subjectName)+' · '+safe(coName)+'</div><h2>'+safe(topicName)+'</h2><p class="muted">Try each task before opening the example. Write your own answer, then compare.</p><h2>Practice questions and tasks</h2>'+qs.map(function(q,i){return '<div class="question"><b>Task '+(i+1)+': '+safe(q[0])+'</b><p>'+safe(q[1])+'</p><p class="muted">Hint: '+safe(q[2])+'</p><textarea class="field" placeholder="Write your answer or code here..."></textarea></div>';}).join("")+'<h2>Understand the code</h2><p class="muted">'+(dsaSubject?'Java example. Add a class and main method when you run a standalone program.':'Web example. Put HTML in the page, CSS in a stylesheet, and JavaScript after the elements it uses.')+'</p><details open><summary class="btn">Show code example</summary><pre>'+safe(code)+'</pre></details><button class="btn" id="backToSyllabus">← Back to syllabus</button></section>';
@@ -386,4 +349,41 @@ render();
 <script>
 (function(){var messages=["Study hard and study well! Your future self will thank you. 📚","Don't worry about the whole syllabus. Win one topic at a time!","You are capable of more than you think. Start with just 25 focused minutes!","Mistakes are part of learning. Try, check, improve and keep going!","Small progress every day becomes a big result. Keep it up!"];var i=0;var msg=document.getElementById("doraMessage");var bubble=document.getElementById("doraBubble");var art=document.getElementById("doraArt");function speak(t){if("speechSynthesis" in window){window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=0.94;u.pitch=1.12;window.speechSynthesis.speak(u);}}document.getElementById("doraMotivate").addEventListener("click",function(){i=(i+1)%messages.length;msg.textContent=messages[i];speak(messages[i]);});document.getElementById("doraStart").addEventListener("click",function(){speak("Let's study! You can do it!");document.querySelector('[data-page="syllabus"]').click();});document.getElementById("doraClose").addEventListener("click",function(){document.getElementById("doraCompanion").style.display="none";});art.addEventListener("click",function(){i=(i+1)%messages.length;msg.textContent=messages[i];speak(messages[i]);});if(!sessionStorage.getItem("sutraos-welcome-shown")){setTimeout(function(){speak("Welcome to SutraOS. Study hard and study well. Let's make today productive!");},900);sessionStorage.setItem("sutraos-welcome-shown","1");}})();
 </script>
+
+<script>
+(function(){
+var panel=document.getElementById("helperPanel"),toggle=document.getElementById("helperToggle"),log=document.getElementById("helperLog"),input=document.getElementById("helperInput"),status=document.getElementById("helperStatus"),warnings=0,locked=false;
+function add(text,who){var d=document.createElement("div");d.className="helper-msg"+(who==="user"?" user":"");d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function answer(q){
+var t=q.toLowerCase();
+if(/\b(hi|hello|hey|hii)\b/.test(t))return "Hey! 👋 Welcome to SutraOS. I'm your study-app guide. Ask me about any feature and I'll help you.";
+if(t.includes("sutraos")||t.includes("what is this")||t.includes("about app")||t.includes("about this app"))return "SutraOS is a student study companion. It brings your subject syllabus, topic-completion tracking, progress overview, group chat, and personal tasks and notes together in one place.";
+if(t.includes("syllabus")||t.includes("subject")||t.includes("co1")||t.includes("co2")||t.includes("co3"))return "Open Syllabus & Progress from the navigation. Choose a subject, expand the CO sections, and tick topics as you complete them. Your progress chart updates from the topics you mark.";
+if(t.includes("progress")||t.includes("track")||t.includes("checkbox"))return "Go to Syllabus & Progress and tick a topic after studying it. The app uses those checkboxes to show your completed-topic progress.";
+if(t.includes("group")||t.includes("chat")||t.includes("message"))return "Open Group Chat from the navigation. Sign in with your profile ID and password, then send a message to the SutraOS community. You can also attach supported images.";
+if(t.includes("task")||t.includes("note"))return "Open Tasks & Notes to keep your personal study tasks and notes together.";
+if(t.includes("mobile")||t.includes("install")||t.includes("shortcut")||t.includes("home screen"))return "On your phone, open SutraOS in your browser menu and choose Add to Home screen or Install app if your browser offers it.";
+if(t.includes("login")||t.includes("password")||t.includes("profile id")||t.includes("account"))return "Group Chat uses a profile ID and password to sign in. Keep your password private and use the sign-in or account-creation option shown on the Group Chat page.";
+if(t.includes("timetable")||t.includes("quiz"))return "Those sections have been removed from the current SutraOS navigation. The main areas are Overview, Syllabus & Progress, Group Chat, and Tasks & Notes.";
+if(t.includes("help")||t.includes("how"))return "Of course! Try asking: How do I track syllabus progress? How do I join Group Chat? Or where do I save notes?";
+return "I can help with SutraOS features such as Overview, Syllabus & Progress, Group Chat, Tasks & Notes, login, and installing the app. Could you ask your question specifically about one of these?";
+}
+function send(){
+if(locked){status.textContent="This assistant chat is locked for this session.";return;}
+var q=input.value.trim();if(!q)return;
+add(q,"user");input.value="";
+if(/(sex|sexual|porn|nude|naked|erotic|explicit)/i.test(q)){
+warnings++;
+if(warnings<=2){add("⚠️ Warning "+warnings+"/2: Please keep this assistant chat appropriate and focused on SutraOS. Inappropriate messages are not allowed.");status.textContent="Warning "+warnings+" of 2.";}
+else{locked=true;add("This assistant chat is now locked after repeated inappropriate messages. Please use SutraOS respectfully.");status.textContent="Chat locked for this browser session.";}
+return;
+}
+add(answer(q),"bot");
+}
+toggle.addEventListener("click",function(){panel.classList.toggle("open");document.getElementById("helperChevron").textContent=panel.classList.contains("open")?"−":"＋";if(panel.classList.contains("open"))input.focus();});
+document.getElementById("helperSend").addEventListener("click",send);
+input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send();}});
+})();
+</script>
+
 </body></html>
