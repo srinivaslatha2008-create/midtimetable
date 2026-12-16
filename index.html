@@ -341,6 +341,17 @@ if(e.target.id==="quizSubject"){quizSubject=e.target.value;answers={};submitted=
 if(e.target.name&&e.target.name.indexOf("q")===0)answers[Number(e.target.name.slice(1))]=Number(e.target.value);
 });
 document.getElementById("app").addEventListener("input",function(e){if(e.target.id==="notes"){store.notes=e.target.value;save();var status=document.getElementById("saveStatus");if(status)status.textContent="Saved ✓";}});
+var searchInput=document.getElementById("sutraSearch"),searchResults=document.getElementById("searchResults");
+if(searchInput&&searchResults){
+ function runSearch(q){var found=[];if(!q){searchResults.classList.remove("open");searchResults.innerHTML="";return;}var term=q.toLowerCase();
+ Object.keys(syllabus).forEach(function(name){if(name.toLowerCase().includes(term))found.push({label:name,sub:"Subject",subject:name});Object.keys(syllabus[name]).forEach(function(co){if(co.toLowerCase().includes(term))found.push({label:co,sub:name+" · course outcome",subject:name});syllabus[name][co].forEach(function(topic){if(topic.toLowerCase().includes(term))found.push({label:topic,sub:name+" · "+co.split("—")[0],subject:name});});});});
+ searchResults.innerHTML=found.slice(0,12).map(function(x){return '<button type="button" class="search-result" data-search-subject="'+safe(x.subject)+'"><b>'+safe(x.label)+'</b><small>'+safe(x.sub)+'</small></button>';}).join("")||'<div class="search-empty">No matching subjects or topics found.</div>';searchResults.classList.add("open");
+ }
+ searchInput.addEventListener("input",function(){runSearch(searchInput.value.trim());});
+ searchInput.addEventListener("keydown",function(e){if(e.key==="Escape"){searchInput.value="";runSearch("");searchInput.blur();}if(e.key==="Enter"){var first=searchResults.querySelector("[data-search-subject]");if(first)first.click();}});
+ searchResults.addEventListener("click",function(e){var b=e.target.closest("[data-search-subject]");if(!b)return;subject=b.getAttribute("data-search-subject");page="syllabus";practiceTopic="";render();searchResults.classList.remove("open");searchInput.value="";});
+ document.addEventListener("click",function(e){if(!e.target.closest(".live-search-wrap"))searchResults.classList.remove("open");if(e.target.id==="refreshGraph"){var panel=document.querySelector(".git-panel");if(panel){panel.classList.remove("refreshing");void panel.offsetWidth;panel.classList.add("refreshing");setTimeout(function(){panel.classList.remove("refreshing");},950);}}});
+}
 render();
 })();
 </script>
@@ -352,16 +363,5 @@ render();
 
 
 
-<script>
-(function(){
-var input=document.getElementById("sutraSearch"),results=document.getElementById("searchResults");
-if(!input||!results)return;
-function find(q){var out=[];if(!q){results.classList.remove("open");results.innerHTML="";return;}var term=q.toLowerCase();
-Object.keys(syllabus).forEach(function(name){if(name.toLowerCase().includes(term))out.push({label:name,sub:"Subject",subject:name});Object.keys(syllabus[name]).forEach(function(co){if(co.toLowerCase().includes(term))out.push({label:co,sub:name+" · course outcome",subject:name});syllabus[name][co].forEach(function(topic,i){if(topic.toLowerCase().includes(term))out.push({label:topic,sub:name+" · "+co.split("—")[0],subject:name});});});});
-results.innerHTML=out.slice(0,12).map(function(x){return '<button type="button" class="search-result" data-search-subject="'+safe(x.subject)+'"><b>'+safe(x.label)+'</b><small>'+safe(x.sub)+'</small></button>';}).join("")||'<div class="search-empty">No matching subjects or topics found.</div>';results.classList.add("open");}
-input.addEventListener("input",function(){find(input.value.trim());});input.addEventListener("keydown",function(e){if(e.key==="Escape"){input.value="";find("");input.blur();}if(e.key==="Enter"){var first=results.querySelector("[data-search-subject]");if(first)first.click();}});
-results.addEventListener("click",function(e){var b=e.target.closest("[data-search-subject]");if(!b)return;subject=b.getAttribute("data-search-subject");page="syllabus";practiceTopic="";render();results.classList.remove("open");input.value="";});
-document.addEventListener("click",function(e){if(!e.target.closest(".live-search-wrap"))results.classList.remove("open");if(e.target.id==="refreshGraph"){var panel=document.querySelector(".git-panel");if(panel){panel.classList.remove("refreshing");void panel.offsetWidth;panel.classList.add("refreshing");setTimeout(function(){panel.classList.remove("refreshing");},950);}}});
-})();
-</script>
+
 </body></html>
