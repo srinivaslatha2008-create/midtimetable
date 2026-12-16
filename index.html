@@ -202,33 +202,6 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 @media(max-width:700px){.sutra-launch{min-height:600px;padding:17px 14px 16px;border-radius:19px}.launch-wordmark{top:24%;font-size:17vw}.launch-visual{height:245px;width:100%;margin:0 auto}.orbit-a{width:260px;height:100px}.orbit-b{width:320px;height:140px}.orbit-c{width:360px;height:165px}.core-book{scale:.78}.launch-float{padding:7px 8px;gap:5px;font-size:15px}.launch-float small{font-size:7px;letter-spacing:.7px}.float-maths{left:0;top:13%}.float-iot{right:0;top:17%}.float-java{left:0;bottom:10%}.float-web{right:0;bottom:9%}.launch-copy{margin:0 auto 14px}.launch-copy h2{font-size:clamp(27px,8vw,40px)}.launch-copy p{font-size:12px}.launch-bottom{align-items:flex-start;flex-direction:column}.launch-cta{width:100%;justify-content:center}.launch-tagline{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.launch-float{animation:none}}
 
-/* FIRST-OPEN WELCOME INTRO — sits before the existing home page; home hero is preserved */
-.welcome-intro{position:fixed;z-index:99999;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:auto;padding:clamp(18px,3vw,38px);background:radial-gradient(ellipse at 50% 48%,rgba(28,130,69,.3),transparent 38%),radial-gradient(ellipse at 12% 90%,rgba(18,81,47,.22),transparent 35%),linear-gradient(145deg,#071b11 0%,#020805 70%,#0a2115 100%);color:#edfff1;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
-.welcome-intro.leaving{opacity:0;visibility:hidden;pointer-events:none}
-.welcome-noise{position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(120,230,156,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,230,156,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,#000 20%,#000 80%,transparent)}
-.welcome-top,.welcome-bottom{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#9ccbab;font-size:10px;font-weight:800;letter-spacing:2px}
-.welcome-top span:first-child{padding:10px 14px;border:1px solid #3d8154;border-radius:9px;background:#07150d;color:#e9ffef}
-.welcome-center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;margin:auto;width:100%;padding:22px 0}
-.welcome-emblem{position:relative;width:min(70vw,300px);height:180px;display:grid;place-items:center;margin:0 auto 10px}
-.welcome-orbit{position:absolute;left:50%;top:47%;border:1px solid #79efa34d;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);pointer-events:none}
-.welcome-orbit-one{width:min(70vw,440px);height:115px}.welcome-orbit-two{width:min(82vw,540px);height:165px;transform:translate(-50%,-50%) rotate(28deg);border-style:dashed;border-color:#79efa32b}
-.welcome-book{position:relative;width:130px;height:92px;transform:perspective(450px) rotateX(52deg) rotateZ(-10deg);filter:drop-shadow(0 20px 22px #0009)}
-.welcome-book:before,.welcome-book:after{content:"";position:absolute;top:0;width:62px;height:90px;background:linear-gradient(145deg,#d9ffe2,#4ba66b 62%,#123e25);border:1px solid #a7f7bd;box-shadow:inset 0 0 20px #eaffef55}
-.welcome-book:before{left:0;border-radius:8px 2px 4px 12px;transform:skewY(5deg)}.welcome-book:after{right:0;border-radius:2px 8px 12px 4px;transform:skewY(-5deg)}
-.welcome-book i,.welcome-book b{position:absolute;z-index:2;top:19px;width:32px;height:2px;background:#f1fff4;box-shadow:0 12px #f1fff488,0 24px #f1fff455}.welcome-book i{left:13px}.welcome-book b{right:13px}
-.welcome-spark{position:absolute;color:#a5ffbd;text-shadow:0 0 20px #6dff9c;font-size:22px;animation:welcomeSpark 3s ease-in-out infinite}.spark-one{top:14px;right:24%}.spark-two{bottom:12px;left:23%;animation-delay:-1.4s}
-@keyframes welcomeSpark{50%{transform:translateY(-10px) rotate(20deg);opacity:.55}}
-.welcome-eyebrow{color:#8ef5a9;font-size:10px;font-weight:900;letter-spacing:3px;margin:10px 0}
-.welcome-center h1{font-size:clamp(52px,10vw,120px);line-height:.87;letter-spacing:-.075em;margin:12px 0 16px;font-weight:950}
-.welcome-center h1 span{color:#8df5a8;text-shadow:0 0 35px #4ce77a36}
-.welcome-center p{max-width:510px;color:#b4d1bc;font-size:clamp(13px,1.5vw,16px);line-height:1.65;margin:0 auto 22px}
-.welcome-subjects{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px auto 24px}
-.welcome-subjects span{padding:9px 12px;border:1px solid #477e58;border-radius:7px;background:#092015b8;color:#d8f8df;font-size:9px;font-weight:800;letter-spacing:1px}
-.welcome-enter{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:15px 22px;border:1px solid #a9ffc0;border-radius:10px;background:linear-gradient(120deg,#a5ffbd,#53c77a);color:#04140a;font-size:11px;font-weight:950;letter-spacing:1.4px;cursor:pointer;box-shadow:0 10px 35px #56e78138;transition:transform .2s,box-shadow .2s}
-.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 14px 42px #56e78170}.welcome-enter b{font-size:17px}
-@media(max-width:600px){.welcome-intro{padding:17px 14px}.welcome-top,.welcome-bottom{font-size:8px;letter-spacing:1px}.welcome-top span:first-child{padding:8px 10px}.welcome-emblem{height:145px;margin-bottom:0}.welcome-book{scale:.8}.welcome-center h1{font-size:clamp(52px,16vw,82px)}.welcome-subjects{gap:6px;margin-bottom:20px}.welcome-subjects span{font-size:8px;padding:8px}.welcome-bottom{flex-wrap:wrap}.welcome-center p{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.welcome-intro,.welcome-enter{transition:none}.welcome-spark{animation:none}}
-
 /* Home page showcase follows the supplied SutraOS reference; opening intro stays untouched */
 .home-showcase{background:radial-gradient(ellipse at 50% 45%,rgba(27,112,61,.28),transparent 58%),linear-gradient(155deg,#07180f,#030a07 72%,#0a2115);border-color:#286343;color:#eaffef}
 .home-showcase:before{background:radial-gradient(ellipse at center,rgba(52,154,88,.25),transparent 68%)}
@@ -243,14 +216,6 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 .home-showcase .intro-card:focus-visible{outline:3px solid #a1ffb8;outline-offset:4px}
 @media(max-width:800px){.home-showcase .intro-copy{margin:38px auto 18px}.home-showcase .intro-copy h2{font-size:clamp(35px,9vw,52px)}.home-showcase .intro-foot{flex-direction:column}.home-showcase .intro-gallery{min-height:220px}}
 </style></head><body>
-<div id="sutraWelcomeIntro" class="welcome-intro" role="dialog" aria-label="Welcome to SutraOS">
-  <div class="welcome-noise"></div><div class="welcome-top"><span>✦ SUTRAOS</span><span>STUDY COMMAND CENTER · 2026</span></div>
-  <div class="welcome-center"><div class="welcome-orbit welcome-orbit-one"></div><div class="welcome-orbit welcome-orbit-two"></div><div class="welcome-emblem"><div class="welcome-book"><i></i><b></b></div><span class="welcome-spark spark-one">✦</span><span class="welcome-spark spark-two">＋</span></div>
-  <div class="welcome-eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h1>READY TO<br><span>LEVEL UP?</span></h1><p>One focused space for every subject, every idea and every goal.</p>
-  <div class="welcome-subjects"><span>01 / MATHS</span><span>02 / IoT</span><span>03 / JAVA DSA</span><span>04 / FULL STACK</span></div>
-  <button id="enterSutraOS" class="welcome-enter" type="button">ENTER SUTRAOS <b>↗</b></button></div>
-  <div class="welcome-bottom"><span>LEARN · PRACTISE · PROGRESS</span><span>MAKE EVERY SESSION COUNT.</span></div>
-</div>
 <div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
 
 <section class="live-search-wrap" aria-label="SutraOS live search"><div class="live-search"><span class="search-mark">⌕</span><input class="field" id="sutraSearch" type="search" autocomplete="off" placeholder="Search subjects, topics and COs…"><kbd>LIVE SEARCH</kbd></div><div class="search-results" id="searchResults" role="listbox"></div></section><div id="app"><p class="muted">Starting SutraOS…</p></div></main></div>
@@ -494,14 +459,5 @@ render();
 
 
 
-<script>
-(function(){
-var intro=document.getElementById("sutraWelcomeIntro"),enter=document.getElementById("enterSutraOS");
-if(!intro||!enter)return;
-function leave(){intro.classList.add("leaving");document.body.classList.remove("welcome-open");setTimeout(function(){intro.remove();},700);}
-document.body.classList.add("welcome-open");
-enter.addEventListener("click",leave);
-document.addEventListener("keydown",function(e){if(e.key==="Enter"&&intro.isConnected)leave();});
-})();
-</script>
+
 </body></html>
