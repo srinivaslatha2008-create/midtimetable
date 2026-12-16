@@ -38,6 +38,69 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 
 
 .doomsday-tagline{margin:8px 0 12px;color:#9bffb8;font-weight:900;letter-spacing:2.5px;font-size:clamp(14px,2vw,19px);text-shadow:0 0 10px #36f07899,0 0 26px #22c55e66;animation:doomGlow 2.8s ease-in-out infinite alternate}@keyframes doomGlow{from{text-shadow:0 0 8px #36f07866}to{text-shadow:0 0 14px #75ffa6,0 0 32px #22c55eaa}}
+
+/* MOBILE SOCIAL-APP LAYOUT — desktop remains unchanged */
+@media(max-width:600px){
+  body{font-size:14px;background:#020604}
+  .main{padding:0 12px 92px;max-width:none}
+  .main:before{
+    content:"SUTRAOS  ✦  STUDY FEED";
+    position:sticky;top:0;z-index:8;display:block;
+    margin:0 -12px 14px;padding:15px 17px;
+    color:#eaffef;font-size:15px;font-weight:900;letter-spacing:2px;
+    background:rgba(2,9,6,.94);border-bottom:1px solid #24533b;
+    backdrop-filter:blur(18px);text-shadow:0 0 14px #22c55e88
+  }
+  .main>.eyebrow{display:none}
+  #title{font-size:25px;margin:8px 4px 15px;letter-spacing:-.5px}
+  .hero,.panel,.subject,.problem{border-radius:19px;padding:17px;margin:12px 0}
+  .hero{min-height:0;padding:20px 17px}
+  .hero h2{font-size:29px;line-height:1.08}
+  .hero .muted{font-size:13px;line-height:1.6}
+  .doomsday-tagline{font-size:12px;letter-spacing:1.3px;line-height:1.5}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .stat{padding:10px 7px;border-radius:13px;font-size:10px;min-width:0}
+  .stat b{font-size:21px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .subject{margin:0;padding:16px}
+  .subject h2{font-size:18px}
+  .btn,.tab{min-height:42px;border-radius:12px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+  .tab{flex:0 0 auto}
+  .topic{padding:12px 2px;align-items:center}
+  .topic input{width:20px;height:20px;flex:0 0 auto}
+  .slot{padding:13px;border-radius:13px}
+  .chartrow{grid-template-columns:82px 1fr 32px;gap:7px}
+  .chat-list{height:55vh;min-height:260px;border-radius:16px}
+  .chat-compose{grid-template-columns:1fr}
+  .chat-compose .btn{width:100%}
+  .side{
+    position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;
+    height:auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));
+    background:rgba(3,12,7,.97);border-top:1px solid #34734c;
+    backdrop-filter:blur(20px);box-shadow:0 -10px 30px #0008;z-index:30
+  }
+  .navwrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;overflow:visible}
+  .nav{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;width:100%;min-width:0;margin:0;padding:5px 1px;
+    border-radius:11px;font-size:9px;line-height:1.1;white-space:normal;
+    text-align:center;color:#9db9a6;background:transparent
+  }
+  .nav:before{font-size:19px;line-height:1.1;display:block}
+  .nav[data-page="home"]:before{content:"⌂"}
+  .nav[data-page="syllabus"]:before{content:"▤"}
+  .nav[data-page="timetable"]:before{content:"◷"}
+  .nav[data-page="quiz"]:before{content:"✦"}
+  .nav[data-page="chat"]:before{content:"▢"}
+  .nav[data-page="notes"]:before{content:"◎"}
+  .nav.active,.nav:hover{background:#123d28;color:#eaffef;box-shadow:inset 0 2px #65f59a,0 0 14px #22c55e22}
+}
+@media(min-width:390px) and (max-width:600px){
+  .nav{font-size:10px}
+  .nav:before{font-size:20px}
+}
+
 </style></head><body><div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1><div id="app"><p class="muted">Starting SutraOS…</p></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <!-- CODE GUIDE: Main app JavaScript starts here. The syllabus object is the subject/topic data shown in the app. -->
