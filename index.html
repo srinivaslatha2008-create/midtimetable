@@ -80,7 +80,7 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
     background:rgba(3,12,7,.97);border-top:1px solid #34734c;
     backdrop-filter:blur(20px);box-shadow:0 -10px 30px #0008;z-index:30
   }
-  .navwrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible}
+  .navwrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}
   .nav{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:3px;width:100%;min-width:0;margin:0;padding:5px 1px;
@@ -90,7 +90,7 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
   .nav:before{font-size:19px;line-height:1.1;display:block}
   .nav[data-page="home"]:before{content:"⌂"}
   .nav[data-page="syllabus"]:before{content:"▤"}
-  .nav[data-page="timetable"]:before{content:"◷"}
+  
   
   .nav[data-page="chat"]:before{content:"▢"}
   .nav[data-page="notes"]:before{content:"◎"}
@@ -152,7 +152,7 @@ var dsa=[
 ["Pair sum using two pointers","Find a pair summing to 10 in sorted [1,2,4,6,9].","1 + 9","int l=0,r=arr.length-1;\nwhile(l<r){\n int sum=arr[l]+arr[r];\n if(sum==target) break;\n if(sum<target) l++; else r--;\n}","O(n) time, O(1) space."],
 ["Maximum sum of window k","Find max sum of 3 consecutive values in [2,1,5,1,3,2].","9","int sum=0;\nfor(int i=0;i<k;i++) sum+=arr[i];\nint best=sum;\nfor(int i=k;i<arr.length;i++){\n sum+=arr[i]-arr[i-k];\n best=Math.max(best,sum);\n}","O(n) time, O(1) space."]
 ];
-var pages=[["home","Overview"],["syllabus","Syllabus & progress"],["timetable","Study timetable"],["chat","Group chat"],["notes","Tasks & notes"]];
+var pages=[["home","Overview"],["syllabus","Syllabus & progress"],["chat","Group chat"],["notes","Tasks & notes"]];
 var page="home", subject="Java DSA", quizSubject="Java DSA", quizTopic="", practiceTopic="", guideShown=false, answers={}, submitted=false, store={done:{},tasks:[],notes:""};
 
 // SUPABASE CONFIG: Public project URL and publishable key. Never place a service-role key here.
@@ -299,7 +299,7 @@ return '<section class="panel"><div class="eyebrow">'+safe(subjectName)+' · '+s
 }
 function notesPage(){var out='<div class="grid"><section class="panel"><h2>My tasks</h2><div class="row"><input class="field" id="taskInput" placeholder="Add a study task"><button class="btn primary" id="addTask">Add</button></div>';if(store.tasks.length===0)out+='<p class="muted">No tasks yet.</p>';store.tasks.forEach(function(t,i){out+='<label class="topic"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+'><span>'+safe(t.text)+'</span><button class="btn" data-remove="'+i+'">×</button></label>';});out+='</section><section class="panel"><h2>My notes</h2><textarea class="field" id="notes" placeholder="Write your notes here...">'+safe(store.notes)+'</textarea><p class="muted" id="saveStatus">Saved in this browser.</p></section></div><section class="panel"><button class="btn" id="backup">Download progress backup</button></section>';return out;}
 // SCREEN RENDERING: Builds the visible page for the currently selected section.
-function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",timetable:"Study timetable",chat:"Group chat",notes:"Tasks & notes",practice:"Topic practice"};document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,timetable:timetable,chat:chatPage,notes:notesPage};document.getElementById("app").innerHTML=practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]();document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
+function render(){var titles={home:"Overview",syllabus:"Syllabus & progress",chat:"Group chat",notes:"Tasks & notes",practice:"Topic practice"};document.getElementById("title").textContent=titles[page];var views={home:home,syllabus:syllabusPage,chat:chatPage,notes:notesPage};document.getElementById("app").innerHTML=practiceTopic?practiceBank(practiceTopic.split("|")[0],practiceTopic.split("|")[1],(syllabus[practiceTopic.split("|")[0]]||{})[practiceTopic.split("|")[1]][Number(practiceTopic.split("|")[2])]):views[page]();document.querySelectorAll(".nav").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===page);});}
 document.getElementById("nav").innerHTML=pages.map(function(p){return '<button class="nav" data-page="'+p[0]+'">'+p[1]+'</button>';}).join("");
 document.getElementById("nav").addEventListener("click",function(e){var b=e.target.closest("[data-page]");if(b){practiceTopic="";page=b.getAttribute("data-page");render();}});
 document.getElementById("app").addEventListener("click",function(e){
