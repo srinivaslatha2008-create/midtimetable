@@ -225,7 +225,34 @@ h1{font-size:clamp(30px,4vw,48px);letter-spacing:-1.5px;text-transform:uppercase
 .home-showcase .intro-card{appearance:none;text-align:left}
 .home-showcase .intro-card:focus-visible{outline:3px solid #a1ffb8;outline-offset:4px}
 @media(max-width:800px){.home-showcase .intro-copy{margin:38px auto 18px}.home-showcase .intro-copy h2{font-size:clamp(35px,9vw,52px)}.home-showcase .intro-foot{flex-direction:column}.home-showcase .intro-gallery{min-height:220px}}
+
+/* STATION-TO-STATION ROADMAP BACKDROP — tuned for the emerald storm theme */
+.route-map-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.34;mix-blend-mode:screen}
+.route-map-backdrop svg{width:100%;height:100%;display:block}
+.route-map-backdrop .route{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.route-map-backdrop .route-green{stroke:#55e99a;opacity:.72}
+.route-map-backdrop .route-orange{stroke:#ff8752;opacity:.62}
+.route-map-backdrop .route-gold{stroke:#e9ca65;opacity:.55}
+.route-map-backdrop .station{fill:#06130c;stroke-width:2.4;vector-effect:non-scaling-stroke}
+.route-map-backdrop .station-green{stroke:#75f4ad}
+.route-map-backdrop .station-orange{stroke:#ff9b70}
+.route-map-backdrop .station-gold{stroke:#f0d77c}
+.route-map-backdrop .route-label{fill:#b7d9c2;font:600 10px Segoe UI,Arial,sans-serif;letter-spacing:1.5px;opacity:.7}
+.layout{position:relative;z-index:1}
+@media(max-width:800px){.route-map-backdrop{opacity:.19}.route-map-backdrop .route{stroke-width:2.5}.route-map-backdrop .route-label{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.route-map-backdrop{opacity:.22}}
 </style></head><body>
+<div class="route-map-backdrop" aria-hidden="true">
+<svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice">
+<path class="route route-green" d="M-80 185 H390 Q430 185 465 220 L700 455 Q735 490 785 490 H1510"/>
+<path class="route route-orange" d="M-70 655 H330 Q375 655 410 620 L565 465 Q600 430 650 430 H1510"/>
+<path class="route route-gold" d="M-70 825 H280 Q330 825 370 785 L770 385 Q805 350 855 350 H1510"/>
+<g><circle class="station station-green" cx="120" cy="185" r="8"/><circle class="station station-green" cx="700" cy="455" r="8"/><circle class="station station-green" cx="1260" cy="490" r="8"/>
+<circle class="station station-orange" cx="120" cy="655" r="8"/><circle class="station station-orange" cx="565" cy="465" r="8"/><circle class="station station-orange" cx="1260" cy="430" r="8"/>
+<circle class="station station-gold" cx="120" cy="825" r="8"/><circle class="station station-gold" cx="770" cy="385" r="8"/><circle class="station station-gold" cx="1260" cy="350" r="8"/></g>
+<g class="route-label"><text x="80" y="160">LEARNING PATH</text><text x="1110" y="465">PROGRESS LINE</text><text x="80" y="630">FOCUS ROUTE</text><text x="1090" y="330">MILESTONE TRACK</text></g>
+</svg>
+</div>
 <div class="layout"><aside class="side"><div class="brand">SUTRAOS<span>STUDY COMMAND CENTER</span></div><div class="navwrap" id="nav"></div><div class="foot"><b>Stay consistent</b><br>One topic at a time. Small progress adds up.</div></aside><main class="main"><div class="eyebrow">SUTRAOS // EMERALD STORM COMMAND</div><h1 id="title">Overview</h1>
 
 <section class="live-search-wrap" aria-label="SutraOS live search"><div class="live-search-beam"><div class="live-search"><span class="search-mark">⌕</span><input class="field" id="sutraSearch" type="search" autocomplete="off" placeholder="Search subjects, topics and COs…"><kbd>LIVE SEARCH</kbd></div></div><div class="search-results" id="searchResults" role="listbox"></div></section><div id="app"><p class="muted">Starting SutraOS…</p></div></main></div>
