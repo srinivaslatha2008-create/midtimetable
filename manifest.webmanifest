@@ -1,0 +1,17 @@
+{
+  "name": "SutraOS",
+  "short_name": "Sutra",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#002719",
+  "theme_color": "#003923",
+  "icons": [
+    {
+      "src": "/sutra-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
